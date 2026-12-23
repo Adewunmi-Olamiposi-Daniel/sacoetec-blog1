@@ -1,0 +1,768 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>A New Dawn for SACOETEC — SUG Campus Press</title>
+  <style>
+    :root {
+      --bg: #f4f6f5;
+      --surface: #ffffff;
+      --ink: #17201c;
+      --muted: #526059;
+      --accent: #0f6b43;
+      --accent-dark: #0a4d30;
+      --accent-soft: #e6f3ec;
+      --gold: #c9972b;
+      --border: #dce3df;
+      --shadow: 0 10px 30px rgba(16, 36, 27, 0.07);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: Georgia, "Times New Roman", serif;
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.75;
+    }
+
+    header.topbar {
+      background: var(--accent-dark);
+      color: #ffffff;
+      border-bottom: 4px solid var(--gold);
+      padding: 14px 20px;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    }
+
+    .topbar-inner {
+      max-width: 820px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .brand {
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      font-size: 0.9rem;
+      text-transform: uppercase;
+    }
+
+    .edition {
+      font-size: 0.82rem;
+      color: #d6ebe0;
+    }
+
+    main {
+      max-width: 820px;
+      margin: 28px auto 32px;
+      padding: 0 16px;
+    }
+
+    article.card,
+    section.comments-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      box-shadow: var(--shadow);
+      padding: 36px 40px;
+    }
+
+    section.comments-card {
+      margin-top: 24px;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    }
+
+    .kicker {
+      display: inline-block;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      font-size: 0.78rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      background: var(--accent-soft);
+      color: var(--accent-dark);
+      padding: 5px 12px;
+      border-radius: 999px;
+      margin-bottom: 14px;
+    }
+
+    h1 {
+      margin: 0 0 16px;
+      font-size: clamp(1.55rem, 3.1vw, 2.2rem);
+      line-height: 1.25;
+      color: #101915;
+    }
+
+    .byline {
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      font-size: 0.9rem;
+      color: var(--muted);
+      padding-bottom: 20px;
+      margin-bottom: 24px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px 18px;
+    }
+
+    .invocation {
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      color: var(--accent);
+      margin: 22px 0;
+    }
+
+    article p {
+      margin: 0 0 18px;
+      font-size: 1.06rem;
+    }
+
+    .signature {
+      margin-top: 28px;
+      padding: 18px 22px;
+      background: #f8faf9;
+      border-left: 4px solid var(--accent);
+      border-radius: 0 10px 10px 0;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      font-size: 0.95rem;
+      line-height: 1.55;
+    }
+
+    .signature strong {
+      display: block;
+      color: var(--ink);
+    }
+
+    .engagement-bar {
+      margin-top: 28px;
+      padding-top: 20px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    }
+
+    button {
+      font-family: inherit;
+      cursor: pointer;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: #ffffff;
+      color: var(--ink);
+      padding: 9px 18px;
+      font-size: 0.92rem;
+      font-weight: 600;
+      transition: background 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+    }
+
+    button:hover:not(:disabled) {
+      border-color: var(--accent);
+      color: var(--accent-dark);
+    }
+
+    button:disabled {
+      opacity: 0.65;
+      cursor: wait;
+    }
+
+    button.active {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #ffffff;
+    }
+
+    button.primary {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #ffffff;
+      border-radius: 10px;
+      padding: 11px 22px;
+    }
+
+    button.primary:hover:not(:disabled) {
+      background: var(--accent-dark);
+      color: #ffffff;
+    }
+
+    .status-note {
+      font-size: 0.84rem;
+      color: var(--muted);
+      margin-left: auto;
+    }
+
+    .comments-card h2 {
+      margin: 0 0 6px;
+      font-size: 1.25rem;
+    }
+
+    .comments-sub {
+      margin: 0 0 20px;
+      color: var(--muted);
+      font-size: 0.9rem;
+    }
+
+    form.comment-form {
+      display: grid;
+      gap: 12px;
+      margin-bottom: 26px;
+    }
+
+    .form-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+
+    label {
+      display: block;
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--muted);
+      margin-bottom: 4px;
+    }
+
+    input[type="text"],
+    textarea {
+      width: 100%;
+      font-family: inherit;
+      font-size: 0.95rem;
+      padding: 10px 12px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      background: #fbfcfb;
+      color: var(--ink);
+    }
+
+    input[type="text"]:focus,
+    textarea:focus {
+      outline: 2px solid var(--accent-soft);
+      border-color: var(--accent);
+      background: #ffffff;
+    }
+
+    textarea {
+      min-height: 92px;
+      resize: vertical;
+    }
+
+    .comment-list {
+      display: grid;
+      gap: 14px;
+    }
+
+    .comment-item {
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 16px 18px;
+      background: #fbfcfb;
+    }
+
+    .comment-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 8px;
+    }
+
+    .comment-author {
+      font-weight: 700;
+      font-size: 0.95rem;
+    }
+
+    .comment-dept {
+      font-weight: 500;
+      color: var(--accent-dark);
+      font-size: 0.84rem;
+      margin-left: 6px;
+    }
+
+    .comment-time {
+      font-size: 0.8rem;
+      color: var(--muted);
+    }
+
+    .comment-body {
+      margin: 0 0 12px;
+      font-size: 0.95rem;
+      line-height: 1.55;
+      white-space: pre-wrap;
+    }
+
+    .comment-like {
+      padding: 5px 12px;
+      font-size: 0.82rem;
+    }
+
+    .empty-state {
+      color: var(--muted);
+      font-size: 0.92rem;
+      padding: 14px 0;
+      margin: 0;
+    }
+
+    footer.creator-esign {
+      max-width: 820px;
+      margin: 0 auto 48px;
+      padding: 0 16px;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    }
+
+    .esign-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-top: 3px solid var(--gold);
+      border-radius: 14px;
+      padding: 20px 26px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 14px;
+      box-shadow: var(--shadow);
+    }
+
+    .esign-label {
+      font-size: 0.74rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 4px;
+    }
+
+    .esign-script {
+      font-family: "Brush Script MT", "Segoe Script", "Snell Roundhand", "Apple Chancery", Georgia, cursive;
+      font-style: italic;
+      font-size: 1.85rem;
+      line-height: 1.15;
+      color: var(--accent-dark);
+      display: inline-block;
+      padding-bottom: 3px;
+      border-bottom: 1.5px solid var(--gold);
+    }
+
+    .esign-meta {
+      font-size: 0.84rem;
+      color: var(--muted);
+      text-align: right;
+      line-height: 1.45;
+    }
+
+    .esign-meta strong {
+      color: var(--ink);
+    }
+
+    @media (max-width: 640px) {
+      article.card,
+      section.comments-card {
+        padding: 24px 20px;
+      }
+
+      .form-row {
+        grid-template-columns: 1fr;
+      }
+
+      .status-note {
+        margin-left: 0;
+        width: 100%;
+      }
+
+      .esign-meta {
+        text-align: left;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">SACOETEC SUG Campus Press</div>
+      <div class="edition">Omu-Ajose, Ogun State &bull; Official Release</div>
+    </div>
+  </header>
+
+  <main>
+    <article class="card">
+      <div class="kicker">Student Welfare &amp; Infrastructure</div>
+      <h1>A NEW DAWN FOR SACOETEC: OGUN STATE GOVERNOR DONATES BRAND-NEW BUS TO SUG, PLEDGES SUPPORT FOR CAMPUS ROAD CONSTRUCTION</h1>
+      <div class="byline">
+        <span>By <strong>Comr. Hammed Abdul Waheed Olayinka (OLOWOARA)</strong></span>
+        <span>President, Students&rsquo; Union Government (SUG)</span>
+        <span>Published December 23, 2026</span>
+      </div>
+
+      <p class="invocation">ALHAMDULILLAH RABBIL-ALAMEEN!</p>
+
+      <p>In a remarkable development and a significant boost to student welfare, the Executive Governor of Ogun State, His Excellency, Prince Dapo Abiodun, CON, has donated a brand-new bus to the Students&rsquo; Union Government (SUG) of Sikiru Adetona College of Education, Science and Technology (SACOETEC), Omu-Ajose.</p>
+
+      <p>This generous gesture represents an important step towards improving students&rsquo; welfare and strengthening the capacity of the Students&rsquo; Union Government to serve the student community more effectively. The provision of the bus is expected to support union activities and enhance its ability to meet the needs of students.</p>
+
+      <p>Beyond the donation, His Excellency has also promised to facilitate the construction of the campus road. He further assured the students of his commitment to the matter, stating that he would contact the Honourable Commissioner for Works to arrange an inspection of the road. This commitment offers renewed hope for improved road infrastructure, easier accessibility and a more conducive learning environment for students and members of the institution.</p>
+
+      <p>The development is a welcome one, particularly as students continue to look forward to practical interventions that will address some of the challenges confronting the institution. While the donation of the bus is a commendable achievement, the proposed campus road project remains an important expectation whose fulfilment will bring considerable relief to the entire SACOETEC community.</p>
+
+      <p>The Students&rsquo; Union Government, under the leadership of Comr. Hammed Abdul Waheed Olayinka (OLOWOARA), expresses its profound appreciation to His Excellency for his generosity, goodwill and willingness to listen to the concerns of the students.</p>
+
+      <p>We acknowledge this gesture with gratitude and optimism, while looking forward to the actualisation of the promised road project. We also hope that this development will encourage further collaboration between the Ogun State Government and the institution in addressing other pressing needs of the student community.</p>
+
+      <p>Indeed, meaningful leadership is demonstrated not only through promises but also through tangible interventions that positively impact the lives of the people.</p>
+
+      <p>Thank you, Your Excellency, for this remarkable gesture. We look forward to more positive developments for SACOETEC.</p>
+
+      <p class="invocation">ALHAMDULILLAH RABBIL-ALAMEEN!</p>
+
+      <div class="signature">
+        <span>Signed:</span>
+        <strong>Comr. Hammed Abdul Waheed Olayinka (OLOWOARA)</strong>
+        <span>President, Students&rsquo; Union Government (SUG)</span><br>
+        <span>Sikiru Adetona College of Education, Science and Technology (SACOETEC), Omu-Ajose.</span>
+      </div>
+
+      <div class="engagement-bar">
+        <button type="button" id="postLikeBtn" aria-pressed="false">&#9825; Like (<span id="postLikeCount">0</span>)</button>
+        <button type="button" id="jumpCommentsBtn">Comments (<span id="commentCountTop">0</span>)</button>
+        <button type="button" id="shareBtn">Copy Link</button>
+        <span class="status-note" id="syncStatus" role="status" aria-live="polite">Connecting to live comments...</span>
+      </div>
+    </article>
+
+    <section class="comments-card" id="comments">
+      <h2>Reader Comments (<span id="commentCount">0</span>)</h2>
+      <p class="comments-sub">Every comment and like is saved in Supabase so all visitors see the same live feed across phones and browsers.</p>
+
+      <form class="comment-form" id="commentForm">
+        <div class="form-row">
+          <div>
+            <label for="authorInput">Your Name</label>
+            <input type="text" id="authorInput" maxlength="60" placeholder="e.g., Adebayo T." required>
+          </div>
+          <div>
+            <label for="deptInput">Department / Role (optional)</label>
+            <input type="text" id="deptInput" maxlength="60" placeholder="e.g., Computer Science, 200L">
+          </div>
+        </div>
+        <div>
+          <label for="bodyInput">Comment</label>
+          <textarea id="bodyInput" maxlength="1000" placeholder="Write your comment here..." required></textarea>
+        </div>
+        <div>
+          <button type="submit" class="primary" id="submitBtn">Post Comment</button>
+        </div>
+      </form>
+
+      <div class="comment-list" id="commentList"></div>
+    </section>
+  </main>
+
+  <footer class="creator-esign">
+    <div class="esign-card">
+      <div>
+        <div class="esign-label">Blog Created By &bull; E-Signature</div>
+        <div class="esign-script">Adewunmi Olamiposi D.</div>
+      </div>
+      <div class="esign-meta">
+        <div><strong>Adewunmi Olamiposi D.</strong></div>
+        <div>Blog Creator &bull; December 23, 2026</div>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      var SUPABASE_URL = "https://recpetstsnpmkjjwitol.supabase.co";
+      var SUPABASE_KEY = "sb_publishable_p8ILhyaWXvKaIFXnT4qSBw_SxyVAGPE";
+      var POST_SLUG = "sacoetec-bus-road-2026";
+      var LOCAL_LIKES_KEY = "sacoetec_sug_user_likes_v6";
+
+      function readJson(key, fallback) {
+        try {
+          var raw = localStorage.getItem(key);
+          return raw ? JSON.parse(raw) : fallback;
+        } catch (e) {
+          return fallback;
+        }
+      }
+
+      function writeJson(key, value) {
+        try {
+          localStorage.setItem(key, JSON.stringify(value));
+        } catch (e) {
+          // Ignore storage quota issues
+        }
+      }
+
+      var userLikes = readJson(LOCAL_LIKES_KEY, { post: false, comments: {} });
+      var postLikes = 0;
+      var comments = [];
+
+      var postLikeBtn = document.getElementById("postLikeBtn");
+      var postLikeCount = document.getElementById("postLikeCount");
+      var commentCountTop = document.getElementById("commentCountTop");
+      var commentCount = document.getElementById("commentCount");
+      var commentList = document.getElementById("commentList");
+      var commentForm = document.getElementById("commentForm");
+      var submitBtn = document.getElementById("submitBtn");
+      var authorInput = document.getElementById("authorInput");
+      var deptInput = document.getElementById("deptInput");
+      var bodyInput = document.getElementById("bodyInput");
+      var jumpCommentsBtn = document.getElementById("jumpCommentsBtn");
+      var shareBtn = document.getElementById("shareBtn");
+      var syncStatus = document.getElementById("syncStatus");
+
+      function apiHeaders(extra) {
+        var headers = {
+          apikey: SUPABASE_KEY,
+          "Content-Type": "application/json"
+        };
+        if (extra) {
+          Object.keys(extra).forEach(function (k) {
+            headers[k] = extra[k];
+          });
+        }
+        return headers;
+      }
+
+      function formatTimestamp(isoString) {
+        var date = isoString ? new Date(isoString) : new Date();
+        if (isNaN(date.getTime())) {
+          return "";
+        }
+        return date.toLocaleString(undefined, {
+          dateStyle: "medium",
+          timeStyle: "short"
+        });
+      }
+
+      function renderPostLike() {
+        var liked = Boolean(userLikes.post);
+        postLikeCount.textContent = String(postLikes);
+        postLikeBtn.classList.toggle("active", liked);
+        postLikeBtn.setAttribute("aria-pressed", String(liked));
+        postLikeBtn.firstChild.textContent = liked ? "♥ Liked (" : "♡ Like (";
+      }
+
+      function renderComments() {
+        var total = comments.length;
+        commentCountTop.textContent = String(total);
+        commentCount.textContent = String(total);
+        commentList.innerHTML = "";
+
+        if (total === 0) {
+          var empty = document.createElement("p");
+          empty.className = "empty-state";
+          empty.textContent = "No comments yet. Be the first student or reader to drop a comment.";
+          commentList.appendChild(empty);
+          return;
+        }
+
+        comments.forEach(function (item) {
+          var key = String(item.id);
+          var liked = Boolean(userLikes.comments && userLikes.comments[key]);
+
+          var card = document.createElement("div");
+          card.className = "comment-item";
+
+          var head = document.createElement("div");
+          head.className = "comment-head";
+
+          var authorWrap = document.createElement("div");
+          var author = document.createElement("span");
+          author.className = "comment-author";
+          author.textContent = item.author;
+          authorWrap.appendChild(author);
+
+          if (item.dept) {
+            var dept = document.createElement("span");
+            dept.className = "comment-dept";
+            dept.textContent = item.dept;
+            authorWrap.appendChild(dept);
+          }
+
+          var time = document.createElement("span");
+          time.className = "comment-time";
+          time.textContent = formatTimestamp(item.created_at);
+
+          head.appendChild(authorWrap);
+          head.appendChild(time);
+
+          var body = document.createElement("p");
+          body.className = "comment-body";
+          body.textContent = item.body;
+
+          var likeBtn = document.createElement("button");
+          likeBtn.type = "button";
+          likeBtn.className = "comment-like" + (liked ? " active" : "");
+          likeBtn.setAttribute("aria-pressed", String(liked));
+          likeBtn.textContent = (liked ? "♥ Liked (" : "♡ Like (") + item.likes + ")";
+          likeBtn.addEventListener("click", function () {
+            toggleCommentLike(item, likeBtn);
+          });
+
+          card.appendChild(head);
+          card.appendChild(body);
+          card.appendChild(likeBtn);
+          commentList.appendChild(card);
+        });
+      }
+
+      async function loadAll() {
+        syncStatus.textContent = "Syncing live comments...";
+        try {
+          var postRes = await fetch(
+            SUPABASE_URL + "/rest/v1/sacoetec_posts?slug=eq." + encodeURIComponent(POST_SLUG) + "&select=likes",
+            { headers: apiHeaders() }
+          );
+          var commentsRes = await fetch(
+            SUPABASE_URL +
+              "/rest/v1/sacoetec_comments?post_slug=eq." +
+              encodeURIComponent(POST_SLUG) +
+              "&select=id,author,dept,body,likes,created_at&order=created_at.desc",
+            { headers: apiHeaders() }
+          );
+          if (!postRes.ok || !commentsRes.ok) {
+            throw new Error("Request failed");
+          }
+          var postRows = await postRes.json();
+          var commentRows = await commentsRes.json();
+          postLikes = postRows.length ? Number(postRows[0].likes) || 0 : 0;
+          comments = Array.isArray(commentRows) ? commentRows : [];
+          syncStatus.textContent = "Live shared database connected";
+          renderPostLike();
+          renderComments();
+        } catch (err) {
+          syncStatus.textContent = "Could not reach Supabase right now";
+          renderPostLike();
+          renderComments();
+        }
+      }
+
+      async function togglePostLike() {
+        var nextLiked = !userLikes.post;
+        var delta = nextLiked ? 1 : -1;
+
+        postLikeBtn.disabled = true;
+        try {
+          var res = await fetch(SUPABASE_URL + "/rest/v1/rpc/toggle_sacoetec_post_like", {
+            method: "POST",
+            headers: apiHeaders(),
+            body: JSON.stringify({ p_slug: POST_SLUG, p_delta: delta })
+          });
+          if (!res.ok) {
+            throw new Error("Like failed");
+          }
+          var updatedCount = await res.json();
+          userLikes.post = nextLiked;
+          writeJson(LOCAL_LIKES_KEY, userLikes);
+          postLikes = Number(updatedCount);
+          renderPostLike();
+        } catch (err) {
+          syncStatus.textContent = "Could not save like — try again";
+        } finally {
+          postLikeBtn.disabled = false;
+        }
+      }
+
+      async function toggleCommentLike(item, btn) {
+        var key = String(item.id);
+        var nextLiked = !(userLikes.comments && userLikes.comments[key]);
+        var delta = nextLiked ? 1 : -1;
+
+        btn.disabled = true;
+        try {
+          var res = await fetch(SUPABASE_URL + "/rest/v1/rpc/toggle_sacoetec_comment_like", {
+            method: "POST",
+            headers: apiHeaders(),
+            body: JSON.stringify({ p_id: item.id, p_delta: delta })
+          });
+          if (!res.ok) {
+            throw new Error("Comment like failed");
+          }
+          var updatedCount = await res.json();
+          userLikes.comments[key] = nextLiked;
+          writeJson(LOCAL_LIKES_KEY, userLikes);
+          item.likes = Number(updatedCount);
+          renderComments();
+        } catch (err) {
+          syncStatus.textContent = "Could not save comment like — try again";
+        } finally {
+          btn.disabled = false;
+        }
+      }
+
+      postLikeBtn.addEventListener("click", togglePostLike);
+
+      jumpCommentsBtn.addEventListener("click", function () {
+        document.getElementById("comments").scrollIntoView({ behavior: "smooth" });
+      });
+
+      shareBtn.addEventListener("click", function () {
+        var url = window.location.href;
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(url).then(function () {
+            syncStatus.textContent = "Link copied to clipboard";
+          }).catch(function () {
+            syncStatus.textContent = "Copy the URL from your browser bar";
+          });
+        } else {
+          syncStatus.textContent = "Copy the URL from your browser bar";
+        }
+      });
+
+      commentForm.addEventListener("submit", async function (event) {
+        event.preventDefault();
+        var author = authorInput.value.trim();
+        var dept = deptInput.value.trim();
+        var body = bodyInput.value.trim();
+        if (!author || !body) {
+          return;
+        }
+
+        submitBtn.disabled = true;
+        try {
+          var res = await fetch(SUPABASE_URL + "/rest/v1/sacoetec_comments", {
+            method: "POST",
+            headers: apiHeaders({ Prefer: "return=representation" }),
+            body: JSON.stringify({
+              post_slug: POST_SLUG,
+              author: author,
+              dept: dept,
+              body: body
+            })
+          });
+          if (!res.ok) {
+            throw new Error("Insert failed");
+          }
+          var inserted = await res.json();
+          if (Array.isArray(inserted) && inserted.length) {
+            comments.unshift(inserted[0]);
+          }
+          authorInput.value = "";
+          deptInput.value = "";
+          bodyInput.value = "";
+          syncStatus.textContent = "Comment saved for all visitors";
+          renderComments();
+        } catch (err) {
+          syncStatus.textContent = "Could not post comment — try again";
+        } finally {
+          submitBtn.disabled = false;
+        }
+      });
+
+      loadAll();
+    })();
+  </script>
+</body>
+</html>
